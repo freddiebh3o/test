@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arc Raiders Item Database</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Arc Raiders Item Database</h1>
+            <p class="attribution">Data provided by <a href="https://metaforge.app/arc-raiders" target="_blank">metaforge.app/arc-raiders</a></p>
+        </header>
+
+        <div class="controls">
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search items by name or description..." />
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="itemTypeFilter">Item Type:</label>
+                    <select id="itemTypeFilter">
+                        <option value="">All Types</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="rarityFilter">Rarity:</label>
+                    <select id="rarityFilter">
+                        <option value="">All Rarities</option>
+                        <option value="Common">Common</option>
+                        <option value="Uncommon">Uncommon</option>
+                        <option value="Rare">Rare</option>
+                        <option value="Epic">Epic</option>
+                        <option value="Legendary">Legendary</option>
+                    </select>
+                </div>
+
+                <div class="filter-group checkboxes">
+                    <label>
+                        <input type="checkbox" id="filterCraftable" />
+                        Craftable
+                    </label>
+                    <label>
+                        <input type="checkbox" id="filterPurchasable" />
+                        Purchasable
+                    </label>
+                    <label>
+                        <input type="checkbox" id="filterRecyclable" />
+                        Recyclable
+                    </label>
+                    <label>
+                        <input type="checkbox" id="filterLootable" />
+                        Lootable
+                    </label>
+                </div>
+
+                <button id="clearFilters" class="btn-secondary">Clear Filters</button>
+                <button id="refreshData" class="btn-secondary">Refresh Data</button>
+            </div>
+        </div>
+
+        <div id="loadingIndicator" class="loading">
+            <div class="spinner"></div>
+            <p>Loading Arc Raiders data...</p>
+        </div>
+
+        <div id="resultsInfo" class="results-info"></div>
+
+        <div id="itemsGrid" class="items-grid"></div>
+
+        <div id="itemModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="itemDetail"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cache.js"></script>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
